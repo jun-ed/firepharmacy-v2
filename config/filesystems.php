@@ -47,6 +47,16 @@ return [
             'report' => false,
         ],
 
+        // Private disk for uploaded prescriptions — never publicly listable.
+        // Files are served only via authorized, signed URLs.
+        'prescriptions' => [
+            'driver' => 'local',
+            'root' => storage_path('app/prescriptions'),
+            'visibility' => 'private',
+            'throw' => false,
+            'report' => false,
+        ],
+
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),

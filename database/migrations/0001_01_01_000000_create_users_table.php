@@ -11,14 +11,21 @@ return new class extends Migration
      */
     public function up(): void
     {
+        // NOTE: `users` is a framework/auth table, so its columns keep default
+        // snake_case naming (not the Hungarian convention used on our tbl_* tables).
         Schema::create('users', function (Blueprint $table) {
             $table->id();
             $table->string('name');
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
-            $table->string('password');
+            $table->string('phone', 20)->nullable()->unique();
+            $table->timestamp('phone_verified_at')->nullable();
+            $table->string('password')->nullable();      // nullable: social-login-only accounts
+            $table->boolean('is_active')->default(true);
+            $table->boolean('must_change_password')->default(false); // force reset for seeded staff
             $table->rememberToken();
             $table->timestamps();
+            $table->softDeletes();
         });
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {
